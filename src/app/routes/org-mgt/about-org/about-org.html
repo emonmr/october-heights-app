@@ -1,0 +1,205 @@
+<page-header />
+
+<form [formGroup]="aboutOrganizationForm" class="about-org-form">
+  <div class="row">
+    <!-- 1. ABOUT ORGANIZATION -->
+    <div class="col-12">
+      <mat-card>
+        <mat-card-content>
+          <div class="section-card">
+            <div class="section-label">About Organization</div>
+
+            <div class="row">
+              <!-- LEFT SIDE : FIELDS -->
+              <div class="col-lg-8 col-12">
+                <div class="row">
+                  <div class="col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Organisation Name</mat-label>
+                      <input matInput formControlName="organizationName" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Search Address</mat-label>
+                      <input matInput formControlName="searchAddress" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Address Line</mat-label>
+                      <input matInput formControlName="addressLine" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>City / Town</mat-label>
+                      <input matInput formControlName="city" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>County</mat-label>
+                      <input matInput formControlName="county" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Eircode</mat-label>
+                      <input matInput formControlName="eircode" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-md-6 col-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Country</mat-label>
+                      <input matInput formControlName="country" />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT SIDE : LOGO + BRANDING -->
+              <div class="col-lg-4 col-12">
+                <div class="section-box">
+                  <h3 class="section-title">Logo</h3>
+
+                  <div class="logo-box">
+                    @if (logoPreview) {
+                      <img [src]="logoPreview" alt="Logo" />
+                    } @else {
+                      <mat-icon>image</mat-icon>
+                    }
+                  </div>
+
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    class="w-100"
+                    (click)="logoInput.click()"
+                  >
+                    Upload Logo
+                  </button>
+
+                  <input
+                    #logoInput
+                    type="file"
+                    hidden
+                    accept="image/*"
+                    (change)="onLogoSelected($event)"
+                  />
+                </div>
+
+                <div class="section-box mt-3">
+                  <h3 class="section-title">Branding Colors</h3>
+
+                  <div class="color-row">
+                    <input type="color" formControlName="primaryColor" />
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Primary Color</mat-label>
+                      <input matInput formControlName="primaryColor" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="color-row">
+                    <input type="color" formControlName="secondaryColor" />
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Secondary Color</mat-label>
+                      <input matInput formControlName="secondaryColor" />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- 2. SOCIAL MEDIA LINKS -->
+    <div class="col-lg-6 col-12 mt-3">
+      <mat-card>
+        <mat-card-content>
+          <div class="section-card">
+            <div class="section-label">Social Media Links</div>
+            <div class="row">
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Facebook</mat-label>
+                  <input matInput formControlName="facebook" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>X / Twitter</mat-label>
+                  <input matInput formControlName="twitter" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Instagram</mat-label>
+                  <input matInput formControlName="instagram" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>WhatsApp</mat-label>
+                  <input matInput formControlName="whatsapp" />
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- 3. CONTACT INFO -->
+    <div class="col-lg-6 col-12 mt-3">
+      <mat-card>
+        <mat-card-content>
+          <div class="section-card">
+            <div class="section-label">Contact Info</div>
+            <div class="row">
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Email Address</mat-label>
+                  <input matInput formControlName="email" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-4 col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Dial Code</mat-label>
+                  <input matInput formControlName="dialCode" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-8 col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Phone Number</mat-label>
+                  <input matInput formControlName="phoneNumber" />
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- BOTTOM ACTIONS -->
+    <div class="col-12 mt-3">
+      <div class="d-flex justify-content-end gap-2">
+        <button mat-button type="button">Cancel</button>
+        <button mat-flat-button color="primary" type="submit">Save</button>
+      </div>
+    </div>
+  </div>
+</form>

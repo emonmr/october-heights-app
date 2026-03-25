@@ -1,0 +1,32 @@
+{
+  "menu": [
+    {
+      "route": "dashboard",
+      "name": "dashboard",
+      "type": "link",
+      "icon": "dashboard",
+      "badge": {
+        "color": "red-50",
+        "value": "5"
+      }
+    },
+    {
+      "route": "org-mgt",
+      "name": "org-mgt",
+      "type": "sub",
+      "icon": "home",
+      "children": [
+        {
+          "route": "about-org",
+          "name": "about-org",
+          "type": "link"
+        },
+        {
+          "route": "users",
+          "name": "users",
+          "type": "link"
+        }
+
+      ]
+    }]
+}
